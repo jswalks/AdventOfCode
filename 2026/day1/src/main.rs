@@ -31,9 +31,9 @@ fn main() {
 
     // Mult top 3
     let answer_upper: u64 = desc_sorted.iter().take(3).map(|(id, _)| id).product();
-    println!("Answer: {answer_upper}");
+    println!("Answer for highest three: {answer_upper}");
 
     // Mult bottom 3
     let answer_lower: u64 = asc_sorted.iter().take(3).map(|(id, _)| id).product();
-    println!("Answer: {answer_lower}");
+    println!("Answer for lowest three: {answer_lower}");
 }
