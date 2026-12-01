@@ -14,15 +14,15 @@ fn main() {
     }
 
     // Sort by count, high first
-    let mut sorted: Vec<(u64, u64)> = counts.into_iter().collect();
-    let mut desc_sorted: Vec<(u64, u64)> = Vec::new();
-    let mut asc_sorted: Vec<(u64, u64)> = Vec::new();
+    let pairs: Vec<(u64, u64)> = counts.into_iter().collect();
 
     // Stage 1 logic - top 3 highest so sort in descending
-    desc_sorted = sorted.sort_by(|a, b| b.1.cmp(&a.1));
+    let mut desc_sorted = pairs.clone();
+    desc_sorted.sort_by(|a, b| b.1.cmp(&a.1));
 
     // Stage 2 logic - bottom 3 so sort in ascending
-    asc_sorted = sorted.sort_by(|a, b| a.1.cmp(&b.1));
+    let mut asc_sorted = pairs.clone();
+    asc_sorted.sort_by(|a, b| a.1.cmp(&b.1));
 
 
     for (item, count) in &desc_sorted {
