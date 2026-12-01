@@ -15,8 +15,8 @@ fn main() {
 
     // Sort by count, high first
     let mut sorted: Vec<(u64, u64)> = counts.into_iter().collect();
-    let mut desc_sorted: Vec<(u64, u64)> = Vec.new();
-    let mut asc_sorted: Vec<(u64, u64)> = Vec.new();
+    let mut desc_sorted: Vec<(u64, u64)> = Vec::new();
+    let mut asc_sorted: Vec<(u64, u64)> = Vec::new();
 
     // Stage 1 logic - top 3 highest so sort in descending
     desc_sorted = sorted.sort_by(|a, b| b.1.cmp(&a.1));
@@ -35,5 +35,5 @@ fn main() {
 
     // Mult bottom 3
     let answer_lower: u64 = asc_sorted.iter().take(3).map(|(id, _)| id).product();
-    println!("Answer: {answer_lower")
+    println!("Answer: {answer_lower}");
 }
