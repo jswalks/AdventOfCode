@@ -6,7 +6,7 @@ fn main() {
 
     let input = fs::read_to_string("src/input.txt").expect("failed to read");
 
-    // Count occurences of each item
+    // Count occurrences of each item
     let mut counts: HashMap<u64, u64> = HashMap::new();
     for line in input.lines() {
         let item: u64 = line.trim().parse().expect("not a number");
