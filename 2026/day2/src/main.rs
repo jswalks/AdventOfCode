@@ -38,4 +38,36 @@ fn main() {
 
     println!("Answer for part 1: {count}");
 
+    // part 2
+
+    let mut counts: HashMap<char, i32> = HashMap::new();
+
+    for c in input.trim().chars() {
+        *counts.entry(c).or_insert(0) += 1;
+    }
+
+    // How many instructions of each colour are left, indexed by colour number (r=0 ... v=5)
+    let mut remaining = [0i32; 6];
+    for (c, n) in &counts {
+        remaining[pattern[c] as usize] = *n;
+    }
+
+    let mut position: i32 = 0; // start on red
+    let mut total: i64 = 0;
+
+    // Keep going until every instruction is used
+    while remaining.iter().any(|&n| n > 0) {
+        // Greedy: pick the colour still available that moves the robot furthest
+        let next = (0..6)
+            .filter(|&c| remaining[c as usize] > 0)
+            .max_by_key(|&c| distance(position, c))
+            .unwrap();
+
+        total += distance(position, next) as i64;
+        remaining[next as usize] -= 1;
+        position = next;
+    }
+
+    println!("{:?}", counts);
+    println!("Answer for part 2: {total}");
 }
