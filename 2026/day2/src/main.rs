@@ -1,6 +1,6 @@
 
 use std::fs;
-use stf::collections::HashMap
+use std::collections::HashMap;
 
 
 fn distance(a: i32, b: i32) -> i32 {
@@ -18,18 +18,20 @@ fn main() {
         .into_iter()
         .enumerate()
         .map(|(i, c)| (c, i as i32))
+        .collect();
 
-    let numbers: Vec<i32> = input.triim().chars().map(|c| pattern[&c]).collect();
+    let numbers: Vec<i32> = input.trim().chars().map(|c| pattern[&c]).collect();
 
 
     println!("{:?}", numbers);
 
+    let mut count: i32 = 0;
 
-    for i in 0..letters.len() {
-        j = i + 1
-        count += distance(input.i, input.j)) 
-    }
+    for i in 0..numbers.len() {
+        let j = i + 1;
+        count += distance(numbers[i], numbers[j])
+    };
 
-    println!("Answer for part 1: {count}")
+    println!("Answer for part 1: {count}");
 
 }
